@@ -379,7 +379,7 @@ function buildTechnology() {
   pipelineSteps.forEach((step, idx) => {
     const arrow =
       idx < pipelineSteps.length - 1
-        ? '<i data-lucide="arrow-down" class="pipeline__arrow"></i>'
+        ? '<span class="pipeline__arrow"><i data-lucide="chevron-down"></i></span>'
         : '';
     ol.appendChild(
       el(`<li class="pipeline__step reveal">
