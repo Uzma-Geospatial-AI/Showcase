@@ -542,7 +542,7 @@ function buildDemos() {
             <span class="demo-flag-card__name">${flagship.title}<span class="demo-flag-card__pill">Flagship</span></span>
             <span class="demo-flag-card__sub">${flagship.short}</span>
           </span>
-          <span class="demo-flag-card__cta">${active ? 'Viewing' : 'View platform'} <i data-lucide="arrow-up-right"></i></span>
+          <span class="demo-flag-card__cta">${active ? 'Viewing below' : 'View demo'} <i data-lucide="${active ? 'check' : 'chevron-down'}"></i></span>
         </button>`
       );
       card.addEventListener('click', () => { activeGroup = FLAGSHIP_ID; activeDemo = null; render(); });
