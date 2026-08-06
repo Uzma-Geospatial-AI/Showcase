@@ -535,24 +535,30 @@ function buildDemos() {
     if (flagWrap && flagship) {
       flagWrap.innerHTML = '';
       const active = activeGroup === FLAGSHIP_ID;
+      let host = flagship.url;
+      try { host = new URL(flagship.url).hostname; } catch (e) {}
       const card = el(
-        `<button type="button" class="demo-flag-card${active ? ' demo-flag-card--active' : ''}">
+        `<div class="demo-flag-card${active ? ' demo-flag-card--active' : ''}">
           <span class="demo-flag-card__badge ${flagship.accent}"><i data-lucide="${flagship.icon}"></i></span>
-          <span class="demo-flag-card__text">
-            <span class="demo-flag-card__name">${flagship.title}<span class="demo-flag-card__pill">Flagship</span></span>
+          <div class="demo-flag-card__text">
+            <span class="demo-flag-card__name">${flagship.title}<span class="demo-flag-card__pill">Flagship platform</span></span>
+            <a class="demo-flag-card__url" href="${flagship.url}" target="_blank" rel="noopener noreferrer"><span class="demo-flag-card__live"></span>${host}</a>
             <span class="demo-flag-card__sub">${flagship.short}</span>
-          </span>
-          <span class="demo-flag-card__cta">${active ? 'Viewing below' : 'View demo'} <i data-lucide="${active ? 'check' : 'chevron-down'}"></i></span>
-        </button>`
+          </div>
+          <div class="demo-flag-card__actions">
+            <button type="button" class="demo-flag-card__view${active ? ' is-active' : ''}">${active ? 'Viewing below' : 'View demo'} <i data-lucide="${active ? 'check' : 'chevron-down'}"></i></button>
+            <a class="demo-flag-card__open" href="${flagship.url}" target="_blank" rel="noopener noreferrer">Open site <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>`
       );
-      card.addEventListener('click', () => { activeGroup = FLAGSHIP_ID; activeDemo = null; render(); });
+      card.querySelector('.demo-flag-card__view').addEventListener('click', () => { activeGroup = FLAGSHIP_ID; activeDemo = null; render(); });
       flagWrap.appendChild(card);
     }
 
     // ---- GAI suite selector (the five suites only) ----
     suitesWrap.innerHTML = '';
     suites.forEach((s) => {
-      const btn = el(`<button type="button" class="demo-suite${s.id === activeGroup ? ' demo-suite--active' : ''}">${s.name}</button>`);
+      const btn = el(`<button type="button" class="demo-suite${s.id === activeGroup ? ' demo-suite--active' : ''}"><i data-lucide="${s.icon}"></i>${s.name}</button>`);
       btn.addEventListener('click', () => {
         activeGroup = s.id;
         activeDemo = null;
