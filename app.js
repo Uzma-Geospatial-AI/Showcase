@@ -27,7 +27,7 @@ const platforms = [
     icon: 'map',
     accent: 'grad-3',
     features: ['Border mapping', 'Spatial visualization', 'Regional analysis', 'Interactive layers'],
-    url: 'https://zh4rif.github.io/MY_TH_BEZ/',
+    url: 'https://uzma-geospatial-ai.github.io/MY_TH_BEZ/',
     tag: 'WebGIS · Visualization',
   },
   {
