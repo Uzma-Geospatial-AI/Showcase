@@ -15,7 +15,7 @@ const platforms = [
     icon: 'building-2',
     accent: 'grad-2',
     features: ['Building footprint extraction', 'Land-use classification', 'Urban monitoring', 'GIS analytics'],
-    url: 'https://uzma-geospatial-ai.github.io/building_footprint_demo/#',
+    url: 'https://buildvision.uzmadigitalearth.app/',
     tag: 'Urban · AI Vision',
   },
   {

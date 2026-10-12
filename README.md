@@ -7,7 +7,7 @@ intelligence platforms and is themed using the Uzma brand palette
 
 The site showcases: https://showcase.uzmadigitalearth.app/
 
-1. **Land Use & Building Footprint Detection** — https://uzma-geospatial-ai.github.io/building_footprint_demo/#
+1. **Land Use & Building Footprint Detection** — https://buildvision.uzmadigitalearth.app/
 2. **Malaysia–Thailand Border Visualization** — https://uzma-geospatial-ai.github.io/MY_TH_BEZ/
 3. **MSPO Sustainability Monitoring** — https://mspo.uzmadigitalearth.app/
 4. **PalmGrove** — https://palmgrove.uzmadigitalearth.app/
