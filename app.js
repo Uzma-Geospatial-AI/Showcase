@@ -691,24 +691,24 @@ function initMap() {
 }
 
 /* ----------------------------- Hero live satellite map (PMTiles) ----------------------------- */
-// Renders the raster PNG satellite archive (Kuantan) straight from S3 using
+// Renders the Seremban building-footprint PNG archive straight from S3 using
 // PMTiles range requests + a tiny custom Leaflet grid layer.
-const HERO_PMTILES = 'https://digitalearthbasemap.s3.ap-southeast-1.amazonaws.com/kuantan1.pmtiles';
-const KUANTAN_BOUNDS = [[3.68953, 103.253], [3.8887, 103.361]];
+const HERO_PMTILES = 'https://digitalearthbasemap.s3.ap-southeast-1.amazonaws.com/pmtiles/seremban.pmtiles';
+const SEREMBAN_BOUNDS = [[2.67433, 101.878], [2.78302, 101.986]];
 function initHeroMap() {
   if (typeof L === 'undefined' || typeof pmtiles === 'undefined' || !$('#hero-map')) return;
-  const bounds = L.latLngBounds(KUANTAN_BOUNDS);
+  const bounds = L.latLngBounds(SEREMBAN_BOUNDS);
   const map = L.map('hero-map', {
     zoomControl: false,
     scrollWheelZoom: false,
     minZoom: 8,
-    maxZoom: 18,
+    maxZoom: 19,
     maxBounds: bounds.pad(0.6),
     attributionControl: true,
   });
   map.attributionControl.setPrefix(false);
 
-  // Original UzmaSat imagery, straight from the Digital Earth PMTiles archive.
+  // Seremban building footprints, straight from the Digital Earth PMTiles archive.
   const archive = new pmtiles.PMTiles(HERO_PMTILES);
   let anyTile = false;
   const PMLayer = L.GridLayer.extend({
@@ -728,9 +728,9 @@ function initHeroMap() {
       return img;
     },
   });
-  new PMLayer({ minZoom: 8, maxZoom: 18, bounds, attribution: 'UzmaSat-1 · Uzma Digital Earth' }).addTo(map);
+  new PMLayer({ minZoom: 8, maxZoom: 19, bounds, attribution: 'Building footprints · Uzma Digital Earth' }).addTo(map);
 
-  // Open zoomed straight in to level 15 over Kuantan.
+  // Open zoomed straight in to level 15 over Seremban.
   map.setView(bounds.getCenter(), 15);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
@@ -742,8 +742,8 @@ function initHeroMap() {
     if (!el) return;
     el.innerHTML =
       '<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;padding:1.1rem;color:#cfcfd2;font-size:.76rem">' +
-      '<i data-lucide="satellite" style="color:#ff8a4d;width:1.5rem;height:1.5rem"></i>' +
-      '<div>UzmaSat-1 tiles · <strong>Kuantan</strong></div>' +
+      '<i data-lucide="building-2" style="color:#ff8a4d;width:1.5rem;height:1.5rem"></i>' +
+      '<div>Building footprints · <strong>Seremban</strong></div>' +
       '<div style="color:#8f8f95;font-size:.66rem">Enable this domain in the tile CORS allowlist to display</div></div>';
     refreshIcons();
   }, 6000);
